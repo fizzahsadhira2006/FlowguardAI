@@ -30,7 +30,7 @@ function escapeHtml(value) {
 async function api(path, options = {}) {
   const response = await fetch(path, { ...options, headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers } });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || 'Could not reach the database. Please try again.');
+  if (!response.ok) throw new Error(body.error || 'Could not save the change. Please try again.');
   return body;
 }
 
@@ -112,7 +112,7 @@ $('#report-form').addEventListener('submit', async event => {
     event.currentTarget.reset();
     $('#photo-name').textContent = '';
     showPage('cleanup');
-    toast('Report saved to MongoDB and added to the tracker.');
+    toast('Report saved on this device and added to the tracker.');
   } catch (error) { toast(error.message); }
 });
 
@@ -158,7 +158,7 @@ $('#start-flight').addEventListener('click', () => {
       $('#inspection-result').hidden = false;
       $('#inspection-status').className = 'status reported';
       $('#inspection-status').textContent = '◷ Needs human review';
-      toast('Demo inspection saved to MongoDB. Review its simulated result.');
+      toast('Demo inspection saved on this device. Review its simulated result.');
     } catch (error) {
       $('#inspection-empty').hidden = false;
       $('#inspection-status').textContent = 'Save failed';
@@ -189,7 +189,7 @@ async function finishReview(wasteFound) {
       $('#report-total').textContent = 128 + savedReports.length;
       savedReports.filter(report => report.source === 'drone_review' && String(report.inspectionId) === String(currentInspectionId)).forEach(addReportRow);
     }
-    toast(wasteFound ? 'Review saved to MongoDB. Cleanup queue updated.' : 'Review saved to MongoDB. Location marked clear.');
+    toast(wasteFound ? 'Review saved on this device. Cleanup queue updated.' : 'Review saved on this device. Location marked clear.');
   } catch (error) { toast(error.message); }
 }
 $('#confirm-waste').addEventListener('click', () => finishReview(true));
