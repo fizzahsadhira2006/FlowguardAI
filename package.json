@@ -1,0 +1,7 @@
+{
+  "name": "flowguard-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A river-to-sea plastic leakage intelligence prototype",
+  "scripts": { "start": "node server.js" }
+}
